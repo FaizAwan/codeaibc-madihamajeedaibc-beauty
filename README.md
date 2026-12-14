@@ -1,16 +1,16 @@
 # Glow & Glam Beauty Studio
 
-A luxury single-page beauty salon website (static HTML/CSS/JS — no build step).
+A single-page luxury salon website (HTML/CSS/JS, no build step).
 
 ## Structure
 - index.html — all sections (hero, about, services, gallery, team, testimonials, booking, contact)
-- css/style.css — design system + responsive styles
-- js/app.js — data, rendering, lightbox, nav, booking form (demo saves to localStorage)
+- css/style.css — design system (tokens in :root) + responsive styles
+- js/app.js — data arrays (SERVICES, GALLERY, TEAM, TESTIMONIALS) and rendering/logic
 
 ## Run
-Open `index.html` in a browser, or serve locally: `npx serve .`
+Open index.html in a browser — no server or install needed.
 
 ## Notes
-- Images are free Unsplash placeholders — replace the URLs in `js/app.js` and the hero in `css/style.css` with your own salon photos.
-- The booking form is front-end only (stores in this browser's localStorage). Connect it to a backend or a service like Formspree for real bookings.
-- WhatsApp button uses wa.me/15552348890 — replace with your real number.
+- Prices are in Pakistani Rupees (Rs). Edit the SERVICES array in js/app.js.
+- Booking form saves demo bookings to localStorage only (no backend).
+- Replace Unsplash image URLs with your own salon photos.

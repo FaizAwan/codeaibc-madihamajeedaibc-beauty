@@ -1,282 +1,216 @@
-/* ============================================================
-   Glow & Glam Beauty Studio — app.js
-   Renders services, gallery, team, testimonials, lightbox,
-   nav behaviour and booking form. Prices in Pakistani Rupees.
-   ============================================================ */
+/* Glow & Glam Beauty Studio — front-end logic */
+"use strict";
 
-/* ---------- helpers ---------- */
 const $ = (sel, ctx = document) => ctx.querySelector(sel);
-const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
+const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
+const esc = (str) => String(str).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-/* escape user text before inserting into HTML (XSS safety) */
-const esc = (str) =>
-  String(str).replace(/[&<>"']/g, (c) => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-  }[c]));
-
-/* ---------- data: services (prices in PK Rs) ---------- */
+/* ---------- Data (edit here to change content/prices) ---------- */
 const SERVICES = [
-  { name: "Hair Styling & Haircuts",  price: "Rs 2,500",   img: "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=800&q=70", desc: "Precision cuts and styling tailored to your face shape and lifestyle." },
-  { name: "Makeup & Bridal Makeup",   price: "Rs 15,000",  img: "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=800&q=70", desc: "Flawless party and full bridal makeup by certified artists." },
-  { name: "Facial & Skincare",        price: "Rs 4,000",   img: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=70", desc: "Deep-cleansing, hydrating and anti-ageing facials for glowing skin." },
-  { name: "Manicure & Pedicure",      price: "Rs 3,000",   img: "https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=70", desc: "Luxury hand and foot care with premium polishes and spa finish." },
-  { name: "Hair Coloring",            price: "Rs 6,500",   img: "https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?auto=format&fit=crop&w=800&q=70", desc: "Global colour, balayage and highlights using ammonia-free products." },
-  { name: "Spa & Massage",            price: "Rs 5,500",   img: "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=800&q=70", desc: "Relaxing body therapies and aromatherapy to melt the stress away." },
-  { name: "Waxing & Threading",       price: "Rs 1,800",   img: "https://images.unsplash.com/photo-1571875257727-256c39da42af?auto=format&fit=crop&w=800&q=70", desc: "Gentle, hygienic hair removal by trained specialists." }
+  { name: "Hair Styling & Haircuts", desc: "Precision cuts and blow-dry styling shaped to your face and lifestyle.", price: "Rs 2,500", img: "https://images.unsplash.com/photo-1560066984-138dadb4c035?w=800&q=80" },
+  { name: "Makeup & Bridal Makeup", desc: "Flawless day looks and complete bridal packages by makeup artists.", price: "Rs 15,000", img: "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=800&q=80" },
+  { name: "Facial & Skincare", desc: "Deep-cleansing, hydrating and anti-ageing facials for every skin type.", price: "Rs 4,000", img: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=800&q=80" },
+  { name: "Manicure & Pedicure", desc: "Luxury nail care, cuticle care and long-lasting polish finishes.", price: "Rs 3,000", img: "https://images.unsplash.com/photo-1604654894610-df63bc536371?w=800&q=80" },
+  { name: "Hair Coloring", desc: "Balayage, highlights and rich global colour with ammonia-free dyes.", price: "Rs 6,500", img: "https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?w=800&q=80" },
+  { name: "Spa & Massage", desc: "Relaxing body therapies and aroma massages to melt the stress away.", price: "Rs 5,500", img: "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=800&q=80" },
+  { name: "Waxing & Threading", desc: "Gentle, hygienic hair removal for smooth, lasting results.", price: "Rs 1,800", img: "https://images.unsplash.com/photo-1571875257727-256c39da42af?w=800&q=80" },
 ];
 
-/* ---------- data: gallery ---------- */
 const GALLERY = [
-  { img: "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=900&q=70", cap: "Signature haircut & blow-dry" },
-  { img: "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=900&q=70", cap: "Bridal makeup transformation" },
-  { img: "https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?auto=format&fit=crop&w=900&q=70", cap: "Rose-gold balayage colour" },
-  { img: "https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=900&q=70", cap: "Luxury manicure finish" },
-  { img: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=900&q=70", cap: "Hydra-glow facial treatment" },
-  { img: "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=70", cap: "Aromatherapy spa session" },
-  { img: "https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=900&q=70", cap: "Elegant evening styling" },
-  { img: "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=900&q=70", cap: "Soft glam party look" }
+  { src: "https://images.unsplash.com/photo-1560066984-138dadb4c035?w=900&q=80", cap: "Signature blow-dry styling" },
+  { src: "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=900&q=80", cap: "Bridal makeup artistry" },
+  { src: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=900&q=80", cap: "In-studio hair care" },
+  { src: "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=900&q=80", cap: "Soft glam evening look" },
+  { src: "https://images.unsplash.com/photo-1604654894610-df63bc536371?w=900&q=80", cap: "Luxury nail finish" },
+  { src: "https://images.unsplash.com/photo-1519699047748-de8e457a39d8?w=900&q=80", cap: "Editorial hair transformation" },
+  { src: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=900&q=80", cap: "Radiance facial ritual" },
+  { src: "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=900&q=80", cap: "Aroma spa therapy" },
 ];
 
-/* ---------- data: team ---------- */
 const TEAM = [
-  { name: "Ayesha Khan",    role: "Founder & Senior Stylist", img: "https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?auto=format&fit=crop&w=600&q=70", bio: "15 years of experience in luxury hair artistry and salon leadership." },
-  { name: "Maria Siddiqui", role: "Bridal Makeup Artist",     img: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=600&q=70", bio: "Certified bridal specialist known for flawless, camera-ready looks." },
-  { name: "Hina Malik",     role: "Skin & Spa Therapist",     img: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=70", bio: "Expert in advanced facials, skincare routines and relaxation therapies." },
-  { name: "Zara Ahmed",     role: "Nail Artist",              img: "https://images.unsplash.com/photo-1588516903720-8ceb67f9ef84?auto=format&fit=crop&w=600&q=70", bio: "Creative nail design, gel extensions and luxury manicure services." }
+  { name: "Ayesha Khan", role: "Founder & Master Stylist", desc: "18 years of craft in precision cutting and editorial styling.", img: "https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?w=700&q=80" },
+  { name: "Mahnoor Ali", role: "Bridal Makeup Artist", desc: "Specialist in soft-glam and traditional bridal looks.", img: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=700&q=80" },
+  { name: "Zara Sheikh", role: "Skin Therapist", desc: "Certified in advanced facials and clinical skincare.", img: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=700&q=80" },
+  { name: "Hina Raza", role: "Nail & Spa Expert", desc: "Luxury manicure, pedicure and relaxation therapies.", img: "https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?w=700&q=80" },
 ];
 
-/* ---------- data: testimonials ---------- */
 const TESTIMONIALS = [
-  { name: "Fatima Raza",   stars: 5, text: "The best salon experience I have ever had. The bridal makeup was absolutely stunning and lasted all day." },
-  { name: "Sana Iqbal",    stars: 5, text: "Beautiful ambience, professional staff and amazing results. My hair colour came out exactly as I wanted." },
-  { name: "Areeba Noor",   stars: 4, text: "Very relaxing facial and spa session. My skin has never felt better. Highly recommended!" },
-  { name: "Maham Ali",     stars: 5, text: "From booking to the final look, everything was premium. The team truly cares about every detail." }
+  { text: "My bridal makeup was beyond perfect — it lasted the whole event and photographed beautifully. Truly the best in Lahore.", stars: 5, name: "Fatima S." },
+  { text: "The studio feels calm and luxurious from the moment you walk in. My balayage came out exactly as I hoped.", stars: 5, name: "Areeba M." },
+  { text: "Professional, hygienic and so welcoming. The facial packages have completely changed my skin.", stars: 5, name: "Sana K." },
+  { text: "Booked a spa day for my sister's birthday — the team made it so special. We keep coming back every month.", stars: 4, name: "Hira J." },
 ];
 
-/* ---------- renderers ---------- */
+/* ---------- Renderers ---------- */
 function renderServices() {
-  const grid = $("#servicesGrid");
-  if (!grid) return;
-  grid.innerHTML = SERVICES.map((s) => `
+  $("#servicesGrid").innerHTML = SERVICES.map((s) => `
     <article class="service-card reveal">
-      <div class="service-media">
-        <img src="${s.img}" alt="${esc(s.name)}" loading="lazy" width="800" height="600">
-        <span class="service-price">${esc(s.price)}</span>
-      </div>
+      <div class="service-media"><img src="${esc(s.img)}" alt="${esc(s.name)}" loading="lazy" /></div>
       <div class="service-body">
         <h3>${esc(s.name)}</h3>
         <p>${esc(s.desc)}</p>
-        <a class="service-link" href="#booking" data-service="${esc(s.name)}">Book this service</a>
+        <p class="service-price">${esc(s.price)}</p>
+        <a href="#booking" class="service-link" data-service="${esc(s.name)}">Book this service</a>
       </div>
     </article>`).join("");
-  observeReveals();
 }
 
 function renderGallery() {
-  const grid = $("#galleryGrid");
-  if (!grid) return;
-  grid.innerHTML = GALLERY.map((g, i) => `
-    <button type="button" class="gallery-item reveal" data-index="${i}" aria-label="View image: ${esc(g.cap)}">
-      <img src="${g.img}" alt="${esc(g.cap)}" loading="lazy" width="900" height="700">
-      <span class="gallery-cap">${esc(g.cap)}</span>
-    </button>`).join("");
-  $$(".gallery-item", grid).forEach((btn) =>
-    btn.addEventListener("click", () => openLightbox(Number(btn.dataset.index)))
-  );
-  observeReveals();
+  $("#galleryGrid").innerHTML = GALLERY.map((g, i) => `
+    <figure class="gallery-item reveal" data-index="${i}">
+      <img src="${esc(g.src)}" alt="${esc(g.cap)}" loading="lazy" />
+    </figure>`).join("");
+  $$(".gallery-item").forEach((el) => el.addEventListener("click", () => openLightbox(Number(el.dataset.index))));
 }
 
 function renderTeam() {
-  const grid = $("#teamGrid");
-  if (!grid) return;
-  grid.innerHTML = TEAM.map((t) => `
+  $("#teamGrid").innerHTML = TEAM.map((t) => `
     <article class="team-card reveal">
-      <img src="${t.img}" alt="Portrait of ${esc(t.name)}" loading="lazy" width="600" height="700">
+      <img src="${esc(t.img)}" alt="Portrait of ${esc(t.name)}" loading="lazy" />
       <h3>${esc(t.name)}</h3>
       <p class="team-role">${esc(t.role)}</p>
-      <p>${esc(t.bio)}</p>
+      <p>${esc(t.desc)}</p>
     </article>`).join("");
-  observeReveals();
 }
 
 function renderTestimonials() {
-  const grid = $("#testiGrid");
-  if (!grid) return;
-  grid.innerHTML = TESTIMONIALS.map((t) => `
+  $("#testiGrid").innerHTML = TESTIMONIALS.map((t) => `
     <article class="testi-card reveal">
-      <div class="stars" aria-label="${t.stars} out of 5 stars">${"★".repeat(t.stars)}${"☆".repeat(5 - t.stars)}</div>
-      <p>“${esc(t.text)}”</p>
+      <p class="stars" aria-label="${t.stars} out of 5 stars">${"★".repeat(t.stars)}${"☆".repeat(5 - t.stars)}</p>
+      <blockquote>“${esc(t.text)}”</blockquote>
       <p class="testi-client">— ${esc(t.name)}</p>
     </article>`).join("");
-  observeReveals();
 }
 
-/* ---------- lightbox ---------- */
+/* ---------- Lightbox ---------- */
 let lightboxIndex = 0;
 
-function openLightbox(i) {
-  lightboxIndex = i;
-  const box = $("#lightbox");
-  if (!box) return;
-  $("#lightboxImg").src = GALLERY[i].img;
-  $("#lightboxImg").alt = GALLERY[i].cap;
-  $("#lightboxCap").textContent = GALLERY[i].cap;
-  box.classList.add("open");
-  $("#lightboxClose").focus();
+function openLightbox(index) {
+  lightboxIndex = index;
+  const item = GALLERY[index];
+  $("#lightboxImg").src = item.src;
+  $("#lightboxImg").alt = item.cap;
+  $("#lightboxCap").textContent = item.cap;
+  $("#lightbox").classList.add("open");
 }
 
 function closeLightbox() {
-  const box = $("#lightbox");
-  if (box) box.classList.remove("open");
+  $("#lightbox").classList.remove("open");
 }
 
 function moveLightbox(step) {
   openLightbox((lightboxIndex + step + GALLERY.length) % GALLERY.length);
 }
 
-/* ---------- scroll reveal ---------- */
-let revealObserver = null;
-
+/* ---------- Scroll reveal ---------- */
 function observeReveals() {
-  if (!("IntersectionObserver" in window)) {
-    $$(".reveal").forEach((el) => el.classList.add("in"));
-    return;
-  }
-  if (!revealObserver) {
-    revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (e.isIntersecting) {
-          e.target.classList.add("in");
-          revealObserver.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.12 });
-  }
-  $$(".reveal:not(.in)").forEach((el) => revealObserver.observe(el));
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) {
+        e.target.classList.add("in");
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  $$(".reveal").forEach((el) => io.observe(el));
 }
 
-/* ---------- header / nav ---------- */
+/* ---------- Header scroll state ---------- */
 function onScroll() {
-  const header = $("#header");
-  if (header) header.classList.toggle("scrolled", window.scrollY > 40);
+  $("#header").classList.toggle("scrolled", window.scrollY > 40);
 }
 
+/* ---------- Mobile nav ---------- */
 function initNav() {
   const toggle = $("#navToggle");
   const nav = $("#nav");
-  if (toggle && nav) {
-    toggle.addEventListener("click", () => {
-      const open = nav.classList.toggle("open");
-      toggle.setAttribute("aria-expanded", String(open));
-    });
-    $$("#nav a").forEach((a) =>
-      a.addEventListener("click", () => nav.classList.remove("open"))
-    );
-  }
+  toggle.addEventListener("click", () => {
+    const open = nav.classList.toggle("open");
+    toggle.classList.toggle("open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+  });
+  $$("#nav a").forEach((a) => a.addEventListener("click", () => {
+    nav.classList.remove("open");
+    toggle.classList.remove("open");
+    toggle.setAttribute("aria-expanded", "false");
+  }));
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 }
 
-/* ---------- booking form ---------- */
+/* ---------- Booking form ---------- */
 function fail(msg) {
-  const box = $("#formMsg");
-  if (!box) return;
-  box.textContent = msg;
-  box.classList.add("invalid", "err");
-  box.classList.remove("ok");
+  const el = $("#formMsg");
+  el.textContent = msg;
+  el.className = "invalid";
 }
 
 function initBooking() {
-  const form = $("#bookingForm");
-  if (!form) return;
+  const select = $("#bkService");
+  select.innerHTML = '<option value="">Select a service…</option>' +
+    SERVICES.map((s) => `<option value="${esc(s.name)}">${esc(s.name)} — ${esc(s.price)}</option>`).join("");
 
-  /* fill service dropdown */
-  const sel = $("#bkService");
-  if (sel) {
-    SERVICES.forEach((s) => {
-      const opt = document.createElement("option");
-      opt.value = s.name;
-      opt.textContent = `${s.name} — ${s.price}`;
-      sel.appendChild(opt);
-    });
-  }
-
-  /* "Book this service" links pre-select the service */
-  $$(".service-link").forEach((link) =>
-    link.addEventListener("click", () => {
-      if (sel) sel.value = link.dataset.service;
-    })
-  );
-
-  /* min date = today */
   const dateInput = $("#bkDate");
-  if (dateInput) {
-    const today = new Date().toISOString().split("T")[0];
-    dateInput.min = today;
-  }
+  dateInput.min = new Date().toISOString().split("T")[0];
 
-  form.addEventListener("submit", (e) => {
+  $("#bookingForm").addEventListener("submit", (e) => {
     e.preventDefault();
+    $$(".invalid").forEach((el) => el.classList.remove("invalid"));
+
     const name = $("#bkName").value.trim();
     const phone = $("#bkPhone").value.trim();
-    const service = sel ? sel.value : "";
-    const date = dateInput ? dateInput.value : "";
+    const service = select.value;
+    const date = dateInput.value;
     const time = $("#bkTime").value;
 
-    if (name.length < 3) return fail("Please enter your full name.");
-    if (!/^[0-9+\-\s()]{7,15}$/.test(phone)) return fail("Please enter a valid phone number.");
-    if (!service) return fail("Please choose a service.");
-    if (!date) return fail("Please choose a date.");
-    if (!time) return fail("Please choose a time.");
+    let bad = false;
+    if (name.length < 3) { $("#bkName").classList.add("invalid"); bad = true; }
+    if (!/^[+\d][\d\s-]{7,14}$/.test(phone)) { $("#bkPhone").classList.add("invalid"); bad = true; }
+    if (!service) { select.classList.add("invalid"); bad = true; }
+    if (!date) { dateInput.classList.add("invalid"); bad = true; }
+    if (!time) { $("#bkTime").classList.add("invalid"); bad = true; }
+    if (bad) { fail("Please fill in every field correctly (phone like +92 300 1234567)."); return; }
 
-    /* demo save (browser only) */
+    // Demo only: saved in this browser's localStorage.
     try {
-      const bookings = JSON.parse(localStorage.getItem("gg_bookings") || "[]");
-      bookings.push({ name, phone, service, date, time, at: new Date().toISOString() });
-      localStorage.setItem("gg_bookings", JSON.stringify(bookings));
-    } catch (err) { /* storage unavailable — booking still confirmed on screen */ }
+      const key = "gg_bookings";
+      const list = JSON.parse(localStorage.getItem(key) || "[]");
+      list.push({ name, phone, service, date, time, at: new Date().toISOString() });
+      localStorage.setItem(key, JSON.stringify(list));
+    } catch (err) {
+      // Storage unavailable — booking still confirmed in the UI.
+    }
 
-    const box = $("#formMsg");
-    box.textContent = `Thank you, ${name}! Your ${service} appointment is requested for ${date} at ${time}. We will call you to confirm.`;
-    box.classList.add("ok");
-    box.classList.remove("invalid", "err");
-    form.reset();
+    const msg = $("#formMsg");
+    msg.textContent = `Thank you, ${name}! Your ${service} appointment on ${date} at ${time} is requested — we will call to confirm.`;
+    msg.className = "ok";
+    e.target.reset();
   });
 }
 
-/* ---------- init ---------- */
+/* ---------- Init ---------- */
 document.addEventListener("DOMContentLoaded", () => {
-  const yearEl = $("#year");
-  if (yearEl) yearEl.textContent = new Date().getFullYear();
-
-  initNav();
   renderServices();
   renderGallery();
   renderTeam();
   renderTestimonials();
+  observeReveals();
+  initNav();
   initBooking();
 
-  /* lightbox controls */
-  const lb = $("#lightbox");
-  if (lb) {
-    $("#lightboxClose").addEventListener("click", closeLightbox);
-    $("#lightboxPrev").addEventListener("click", () => moveLightbox(-1));
-    $("#lightboxNext").addEventListener("click", () => moveLightbox(1));
-    lb.addEventListener("click", (e) => { if (e.target === lb) closeLightbox(); });
-    document.addEventListener("keydown", (e) => {
-      if (!lb.classList.contains("open")) return;
-      if (e.key === "Escape") closeLightbox();
-      if (e.key === "ArrowLeft") moveLightbox(-1);
-      if (e.key === "ArrowRight") moveLightbox(1);
-    });
-  }
+  $("#year").textContent = new Date().getFullYear();
+  $("#lightboxClose").addEventListener("click", closeLightbox);
+  $("#lightboxPrev").addEventListener("click", () => moveLightbox(-1));
+  $("#lightboxNext").addEventListener("click", () => moveLightbox(1));
+  $("#lightbox").addEventListener("click", (e) => { if (e.target.id === "lightbox") closeLightbox(); });
+  document.addEventListener("keydown", (e) => {
+    if (!$("#lightbox").classList.contains("open")) return;
+    if (e.key === "Escape") closeLightbox();
+    if (e.key === "ArrowLeft") moveLightbox(-1);
+    if (e.key === "ArrowRight") moveLightbox(1);
+  });
 
-  /* hide preloader once everything is rendered */
-  const pre = $("#preloader");
-  if (pre) {
-    window.addEventListener("load", () => {
-      pre.classList.add("done");
-      setTimeout(() => pre.remove(), 600);
-    });
-  }
+  window.addEventListener("load", () => $("#preloader").classList.add("done"));
+  // Safety: never trap the user behind the preloader.
+  setTimeout(() => $("#preloader").classList.add("done"), 2500);
 });
