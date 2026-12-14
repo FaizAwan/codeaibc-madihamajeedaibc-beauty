@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glow &amp; Glam Beauty Studio | Luxury Salon &amp; Spa</title>
+<meta name="description" content="Glow &amp; Glam Beauty Studio — luxury hair styling, bridal makeup, skincare, nails, spa and massage. Discover your beauty, define your glow.">
+<meta name="keywords" content="beauty salon, bridal makeup, hair styling, spa, skincare, nails, waxing">
+<meta property="og:title" content="Glow &amp; Glam Beauty Studio">
+<meta property="og:description" content="Experience luxury beauty treatments and professional care.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Preloader -->
+<div class="preloader" id="preloader" aria-hidden="true">
+  <div class="preloader-inner">
+    <span class="preloader-logo">G<span>&amp;</span>G</span>
+    <div class="preloader-bar"><span></span></div>
+    <p class="preloader-text">Glow &amp; Glam Beauty Studio</p>
+  </div>
+</div>
+
+<!-- Header -->
+<header class="site-header" id="header">
+  <div class="container nav-wrap">
+    <a href="#home" class="brand" aria-label="Glow and Glam home">Glow <em>&amp;</em> Glam</a>
+    <nav class="nav" id="nav" aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#team">Team</a>
+      <a href="#testimonials">Reviews</a>
+      <a href="#contact">Contact</a>
+      <a href="#booking" class="btn btn-gold nav-cta">Book Now</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+<!-- Hero -->
+<section class="hero" id="home">
+  <div class="hero-bg" role="img" aria-label="Elegant beauty salon interior"></div>
+  <div class="hero-overlay"></div>
+  <div class="container hero-content">
+    <p class="eyebrow reveal">Luxury Beauty Studio</p>
+    <h1 class="reveal">Discover Your Beauty,<br><em>Define Your Glow.</em></h1>
+    <p class="hero-sub reveal">Experience luxury beauty treatments and professional care, crafted by experts who treat every visit as a moment of indulgence.</p>
+    <div class="hero-actions reveal">
+      <a href="#booking" class="btn btn-gold">Book Appointment</a>
+      <a href="#services" class="btn btn-outline">Explore Services</a>
+    </div>
+  </div>
+  <a href="#about" class="scroll-hint" aria-label="Scroll down"><i class="fa-solid fa-chevron-down"></i></a>
+</section>
+
+<!-- About -->
+<section class="section about" id="about">
+  <div class="container split">
+    <div class="about-media reveal">
+      <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=900&q=80" alt="Stylist caring for a client in the salon" loading="lazy" width="900" height="1100">
+      <div class="about-badge">
+        <strong>12+</strong><span>Years of<br>Excellence</span>
+      </div>
+    </div>
+    <div class="about-copy">
+      <p class="eyebrow reveal">About Us</p>
+      <h2 class="reveal">Where Beauty Meets <em>Craftsmanship</em></h2>
+      <p class="reveal">Founded with a passion for elegance, Glow &amp; Glam Beauty Studio is a sanctuary of style and serenity. Our certified beauty experts blend premium products, modern techniques and a personal touch to bring out the most radiant version of you.</p>
+      <p class="reveal">We believe beauty is an experience — not just a service. From the moment you step in, every detail is designed around your comfort, confidence and care.</p>
+      <ul class="about-points reveal">
+        <li><i class="fa-solid fa-gem"></i> Premium products &amp; hygienic studio</li>
+        <li><i class="fa-solid fa-certificate"></i> Certified &amp; experienced stylists</li>
+        <li><i class="fa-solid fa-heart"></i> Personalised care for every client</li>
+        <li><i class="fa-solid fa-star"></i> 4.9 average client satisfaction</li>
+      </ul>
+      <a href="#booking" class="btn btn-dark reveal">Reserve Your Visit</a>
+    </div>
+  </div>
+</section>
+
+<!-- Services -->
+<section class="section services" id="services">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow reveal">Our Services</p>
+      <h2 class="reveal">Signature <em>Treatments</em></h2>
+      <p class="section-sub reveal">Curated beauty rituals delivered by specialists, using world-class products.</p>
+    </div>
+    <div class="services-grid" id="servicesGrid"><!-- rendered by JS --></div>
+  </div>
+</section>
+
+<!-- Gallery -->
+<section class="section gallery" id="gallery">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow reveal">Our Gallery</p>
+      <h2 class="reveal">Moments of <em>Transformation</em></h2>
+    </div>
+    <div class="gallery-grid" id="galleryGrid"><!-- rendered by JS --></div>
+  </div>
+</section>
+
+<!-- Team -->
+<section class="section team" id="team">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow reveal">Our Team</p>
+      <h2 class="reveal">Meet the <em>Artists</em></h2>
+    </div>
+    <div class="team-grid" id="teamGrid"><!-- rendered by JS --></div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="section testimonials" id="testimonials">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow reveal">Testimonials</p>
+      <h2 class="reveal">Loved by Our <em>Clients</em></h2>
+    </div>
+    <div class="testi-grid" id="testiGrid"><!-- rendered by JS --></div>
+  </div>
+</section>
+
+<!-- Booking -->
+<section class="section booking" id="booking">
+  <div class="container booking-wrap">
+    <div class="booking-copy">
+      <p class="eyebrow reveal">Book an Appointment</p>
+      <h2 class="reveal">Reserve Your <em>Ritual</em></h2>
+      <p class="reveal">Choose your treatment, pick a time, and let us take care of the rest. We confirm every booking within one hour during salon hours.</p>
+      <ul class="booking-info reveal">
+        <li><i class="fa-solid fa-phone"></i> +1 (555) 234-8890</li>
+        <li><i class="fa-solid fa-clock"></i> Mon – Sat: 9:00 AM – 8:00 PM</li>
+        <li><i class="fa-solid fa-location-dot"></i> 24 Rosewood Avenue, Beverly Park</li>
+      </ul>
+    </div>
+    <form class="booking-form reveal" id="bookingForm" novalidate>
+      <div class="form-row">
+        <div class="field">
+          <label for="bkName">Full Name</label>
+          <input type="text" id="bkName" name="name" placeholder="Your name" required>
+        </div>
+        <div class="field">
+          <label for="bkPhone">Phone Number</label>
+          <input type="tel" id="bkPhone" name="phone" placeholder="+1 555 000 0000" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label for="bkService">Service</label>
+          <select id="bkService" name="service" required>
+            <option value="">Select a service</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="bkDate">Date</label>
+          <input type="date" id="bkDate" name="date" required>
+        </div>
+      </div>
+      <div class="field">
+        <label for="bkTime">Time</label>
+        <input type="time" id="bkTime" name="time" min="09:00" max="20:00" required>
+      </div>
+      <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+      <button type="submit" class="btn btn-gold btn-full">Confirm Booking</button>
+    </form>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="section contact" id="contact">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow reveal">Contact Us</p>
+      <h2 class="reveal">Visit Our <em>Studio</em></h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-cards">
+        <div class="contact-card reveal">
+          <i class="fa-solid fa-location-dot"></i>
+          <div><h3>Address</h3><p>24 Rosewood Avenue, Beverly Park, Suite 300</p></div>
+        </div>
+        <div class="contact-card reveal">
+          <i class="fa-solid fa-phone"></i>
+          <div><h3>Phone</h3><p><a href="tel:+15552348890">+1 (555) 234-8890</a></p></div>
+        </div>
+        <div class="contact-card reveal">
+          <i class="fa-solid fa-envelope"></i>
+          <div><h3>Email</h3><p><a href="mailto:hello@glowglam.studio">hello@glowglam.studio</a></p></div>
+        </div>
+        <div class="contact-card reveal">
+          <i class="fa-solid fa-share-nodes"></i>
+          <div><h3>Follow Us</h3>
+            <div class="socials">
+              <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+              <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="#" aria-label="Pinterest"><i class="fa-brands fa-pinterest-p"></i></a>
+              <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="map-wrap reveal">
+        <iframe title="Glow and Glam Beauty Studio location map" src="https://www.google.com/maps?q=Beverly%20Hills%2C%20CA&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container footer-grid">
+    <div>
+      <a href="#home" class="brand footer-brand">Glow <em>&amp;</em> Glam</a>
+      <p>A luxury beauty studio dedicated to elegance, care and confidence. Discover your beauty, define your glow.</p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#team">Our Team</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Hair Styling</a></li>
+        <li><a href="#services">Bridal Makeup</a></li>
+        <li><a href="#services">Spa &amp; Massage</a></li>
+        <li><a href="#services">Skincare</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Opening Hours</h4>
+      <ul class="hours">
+        <li><span>Mon – Fri</span><span>9:00 – 20:00</span></li>
+        <li><span>Saturday</span><span>10:00 – 18:00</span></li>
+        <li><span>Sunday</span><span>Closed</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <p>© <span id="year"></span> Glow &amp; Glam Beauty Studio. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp float -->
+<a class="whatsapp-float" href="https://wa.me/15552348890?text=Hello%20Glow%20%26%20Glam%2C%20I%27d%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener" aria-label="Book via WhatsApp">
+  <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Gallery image viewer" hidden>
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close viewer"><i class="fa-solid fa-xmark"></i></button>
+  <button class="lightbox-nav prev" id="lightboxPrev" aria-label="Previous image"><i class="fa-solid fa-chevron-left"></i></button>
+  <figure><img id="lightboxImg" src="" alt=""><figcaption id="lightboxCap"></figcaption></figure>
+  <button class="lightbox-nav next" id="lightboxNext" aria-label="Next image"><i class="fa-solid fa-chevron-right"></i></button>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
